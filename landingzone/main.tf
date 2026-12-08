@@ -3,3 +3,4 @@ module "aws_organization" {
 
   aws_region = var.aws_region
 }
+
