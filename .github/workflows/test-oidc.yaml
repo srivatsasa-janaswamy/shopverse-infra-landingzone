@@ -2,7 +2,7 @@ name: OIDC
 
 on:
   push:
-    branches: [test-aws-oidc]
+    branches: [main]
 
 permissions:
   id-token: write
