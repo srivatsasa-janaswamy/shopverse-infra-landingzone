@@ -53,11 +53,11 @@ jobs:
           name: terraform-plan
           path: landingzone/terraform-plan.tfplan
 
-      - name: download Terraform Plan Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: terraform-plan
-          path: landingzone/terraform-plan.tfplan
+      # - name: download Terraform Plan Artifact
+      #   uses: actions/download-artifact@v4
+      #   with:
+      #     name: terraform-plan
+      #     path: landingzone #must be folder
 
       - name: Apply Terraform Plan
         working-directory: landingzone
