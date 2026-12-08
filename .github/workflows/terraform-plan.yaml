@@ -41,27 +41,27 @@ jobs:
 
       - name: Terraform Plan
         working-directory: landingzone
-        run: terraform plan -out=tfplan
+        run: terraform plan -out=terraform-plan.tfplan
 
-      - name: Terraform Show Plan
-        working-directory: landingzone
-        run: terraform show -no-color tfplan
+      # - name: Terraform Show Plan
+      #   working-directory: landingzone
+      #   run: terraform show -no-color tfplan
 
       - name: Upload Terraform Plan Artifact
         uses: actions/upload-artifact@v4
         with:
           name: terraform-plan
-          path: landingzone/tfplan
+          path: landingzone/terraform-plan.tfplan
 
       - name: download Terraform Plan Artifact
         uses: actions/download-artifact@v4
         with:
           name: terraform-plan
-          path: landingzone
+          path: landingzone/terraform-plan.tfplan
 
       - name: Apply Terraform Plan
         working-directory: landingzone
-        run: terraform apply -auto-approve terraform-plan
+        run: terraform apply -auto-approve -input=false terraform-plan.tfplan
       
 
 
