@@ -52,6 +52,16 @@ jobs:
         with:
           name: terraform-plan
           path: landingzone/tfplan
+
+      - name: download Terraform Plan Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+          path: landingzone/tfplan
+          
+      - name: Apply Terraform Plan
+        working-directory: landingzone
+        run: terraform apply -auto-approve landingzone/tfplan
       
 
 
