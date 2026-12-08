@@ -5,7 +5,7 @@ resource "aws_organizations_organization" "org_shopverse" {
     "sso.amazonaws.com",
     "guardduty.amazonaws.com",
     "securityhub.amazonaws.com",
-    "cloudwatch.amazonaws.com",
+    "observabilityadmin.amazonaws.com",
     "servicecatalog.amazonaws.com",
     "backup.amazonaws.com",
   ]
