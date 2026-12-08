@@ -9,7 +9,7 @@ permissions:
   contents: read    
 
 jobs:
-  oidc-test:
+  oidc-test-terraform-plan:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Source
@@ -24,8 +24,32 @@ jobs:
       - name: Configure AWS Credentials using OIDC from AWS IAM Role
         uses: aws-actions/configure-aws-credentials@v4.1.0
         with:
-          aws-region: ap-south-1
+          aws-region: us-east-1
           role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
 
       - name: Test AWS Credential
         run: aws sts get-caller-identity
+      
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.7.6
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan 
+      
+      - name: Terraform Show Plan
+        run: terraform show -no-color tfplan
+
+      - name: Upload Terraform Plan Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: terraform-plan
+          path: tfplan
+      
+          
+
+      
