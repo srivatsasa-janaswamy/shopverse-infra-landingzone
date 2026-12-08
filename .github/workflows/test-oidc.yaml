@@ -15,7 +15,7 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v4
 
-      - name: Configure AWS Credentials using OIDC
+      - name: Configure AWS Credentials using OIDC from AWS IAM Role
         uses: aws-actions/configure-aws-credentials@v4.1.0
         with:
           aws-region: ap-south-1
