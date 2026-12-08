@@ -1,5 +1,5 @@
 module "aws_organization" {
-  source = "./Modules"
+  source = "../Modules"
 
   aws_region = var.aws_region
 }
