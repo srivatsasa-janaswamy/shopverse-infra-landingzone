@@ -3,3 +3,21 @@ variable "aws_region" {
   type        = string
   default     = "us-east-1"
 }
+
+variable "securitymail" {
+  description = "The email address for the security/audit account."
+  type        = string
+  default     = "srivatsasa080390+security@gmail.com"
+}
+
+variable "loggingmail" {
+  description = "The email address for the log archive account."
+  type        = string
+  default     = "srivatsasa080390+logsaccount@gmail.com"
+}
+
+variable "sharedmail" {
+  description = "The email address for the shared services account."
+  type        = string
+  default     = "srivatsasa080390+sharedservices@gmail.com"
+}
