@@ -4,7 +4,7 @@ module "aws_organization" {
   aws_region = var.aws_region
 
 
-  # securitymail = var.securitymail
-  # loggingmail  = var.loggingmail
+  securitymail = var.securitymail
+  loggingmail  = var.loggingmail
   sharedmail   = var.sharedmail
 }
