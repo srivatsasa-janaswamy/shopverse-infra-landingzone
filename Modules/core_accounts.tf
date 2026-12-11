@@ -10,7 +10,7 @@ resource "aws_organizations_account" "security" {
   }
 }
 
-Log archive account for centralized logging
+# Log archive account for centralized logging
 resource "aws_organizations_account" "log_archive" {
   name      = "log-archive"
   email     = var.loggingmail
