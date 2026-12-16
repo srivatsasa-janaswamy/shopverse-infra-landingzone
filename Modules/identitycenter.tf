@@ -26,6 +26,21 @@ resource "aws_identitystore_user" "shopverse_user" {
   }
 }
 
+resource "aws_identitystore_user" "shopverse_admin_users" {
+  identity_store_id = local.identity_store_id
+  for_each = var.admin_users_display_names
+  display_name = each.key
+  user_name = each.value
+
+  emails {
+    value = var.admin_users_emails[each.key]
+  }
+
+  name {
+    given_name  = element(split(" ", trimspace(each.key)), 0)
+    family_name = try(element(split(" ", trimspace(each.key)), length(split(" ", trimspace(each.key))) - 1), element(split(" ", trimspace(each.key)), 0))
+  }
+}
 resource "aws_identitystore_group" "shopverse_group" {
   identity_store_id = local.identity_store_id
   display_name      = "shopversegroup"

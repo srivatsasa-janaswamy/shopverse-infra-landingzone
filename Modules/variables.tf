@@ -21,3 +21,23 @@ variable "sharedmail" {
   type        = string
   default     = "srivatsasa080390+sharedservices@gmail.com"
 }
+
+variable "admin_users_display_names" {
+  description = "List of admin users for the AWS Organization."
+  type        = map(string)
+  default     = {
+    "Eswara Sandeep" = "eswarajsandeep"
+    "Srivatsasa J"   = "srivatsasa080390+shopverse_1"
+  }
+}
+
+
+
+variable "admin_users_emails" {
+  description = "Email addresses for admin users in the AWS Organization."
+  type        = map(string)
+  default     = {
+    "Eswara Sandeep" = "eswarajsaandeep@outlook.com"
+    "Srivatsasa J"   = "srivatsasa080390+shopverse_2"
+  }
+}
