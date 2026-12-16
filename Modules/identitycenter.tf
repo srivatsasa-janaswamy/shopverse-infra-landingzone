@@ -33,7 +33,9 @@ resource "aws_identitystore_user" "shopverse_admin_users" {
   user_name = each.value
 
   emails {
-    value = var.admin_users_emails[each.key]
+    value   = var.admin_users_emails[each.key]
+    type    = "work"
+    primary = true
   }
 
   name {
