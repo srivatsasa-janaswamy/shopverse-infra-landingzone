@@ -28,6 +28,7 @@ variable "admin_users_display_names" {
   default     = {
     "Eswara Sandeep" = "eswarajsandeep"
     "Srivatsasa J"   = "srivatsasa080390+shopverse_1"
+    "Srivatsasa Janaswamy" = "srivatsasa080390+shopverse"
   }
 }
 
@@ -38,6 +39,7 @@ variable "admin_users_emails" {
   type        = map(string)
   default     = {
     "Eswara Sandeep" = "eswarajsandeep@outlook.com"
-    "Srivatsasa J"   = "srivatsasa080390+shopverse_2"
+    "Srivatsasa J"   = "srivatsasa080390+shopverse_2@gmail.com"
+    "Srivatsasa Janaswamy" = "srivatsasa080390+shopverse@gmail.com"
   }
 }
