@@ -57,7 +57,7 @@ resource "aws_ssoadmin_account_assignment" "admins" {
   permission_set_arn = aws_ssoadmin_permission_set.admin.arn
 
   principal_type = "GROUP"
-  principal_id   = aws_identitystore_group.shopverse_admins.group_id
+  principal_id   = aws_identitystore_group.shopverse_group.group_id
 
   target_type = "AWS_ACCOUNT"
   target_id   = each.value
