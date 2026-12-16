@@ -14,7 +14,11 @@ locals {
 resource "aws_identitystore_user" "shopverse_user" {
   identity_store_id = local.identity_store_id
   display_name      = "Srivatsasa Janaswamy"
-  user_name         = "srivatsasa080390+shopverse@gmail.com"
+  user_name         = "srivatsasa080390+shopverse"
+
+  emails {
+    value = "srivatsasa080390+shopverse@gmail.com"
+  }
 
   name {
     family_name = "Janaswamy"
