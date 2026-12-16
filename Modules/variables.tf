@@ -38,7 +38,7 @@ variable "admin_users_emails" {
   description = "Email addresses for admin users in the AWS Organization."
   type        = map(string)
   default     = {
-    "Eswara Sandeep" = "eswarajsandeep@outlook.com"
+    "Eswara Sandeep" = "jsandeepe@gmail.com"
     "Srivatsasa J"   = "srivatsasa080390+shopverse_2@gmail.com"
     "Srivatsasa Janaswamy" = "srivatsasa080390+shopverse@gmail.com"
   }
