@@ -34,6 +34,14 @@ variable "prodmail" {
   default     = "srivatsasa080390+prod@gmail.com"
 }
 
+
+variable "approved_regions" {
+  description = "List of AWS regions permitted for workload deployment"
+  type        = list(string)
+  default     = ["us-east-1", "ap-south-2", "ap-south-1"]
+}
+
+
 # variable "admin_users_display_names" {
 #   description = "List of admin users for the AWS Organization."
 #   type        = map(string)
