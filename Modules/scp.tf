@@ -273,13 +273,13 @@ resource "aws_organizations_policy" "ou_restrictions" {
         ]
         Resource = "*"
         Condition = {
-            "ArnNotLike" = {
+            "ArnLike" = {
                 "aws:PrincipalArn" = [
                                 "arn:aws:iam::*:role/OrganizationAccountAccessRole",
                                 "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role"] 
             },
-            "StringNotEquals" = {
-              "aws:PrincipalAccount" = ["274433315339"]
+            "StringEquals" = {
+              "aws:PrincipalAccount" = ["274433315339", "623575490692", "742319852468", "486967175815"]
             }
 
             
