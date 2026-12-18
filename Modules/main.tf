@@ -14,7 +14,7 @@ resource "aws_organizations_organization" "org_shopverse" {
     "controltower.amazonaws.com",
     "budgets.amazonaws.com",
     "cost-optimization-hub.bcm.amazonaws.com",
-    "observability-hub.bcm.amazonaws.com",
+    "observabilityadmin.amazonaws.com",
   ]
 
   feature_set = "ALL"
