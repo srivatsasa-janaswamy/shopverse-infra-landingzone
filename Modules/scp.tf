@@ -1,3 +1,6 @@
+################################### SCPs at Root Level ###################################
+
+
 # Prevent any account from leaving the organization
 resource "aws_organizations_policy" "deny_leave_org" {
   name        = "deny-leave-organization"
@@ -200,4 +203,89 @@ resource "aws_organizations_policy_attachment" "deny_root_user_root" {
 resource "aws_organizations_policy_attachment" "protect_security_services_root" {
   policy_id = aws_organizations_policy.protect_security_services.id
   target_id = aws_organizations_organization.org_shopverse.roots[0].id
+}
+
+
+################################### SCPs at workloads OU Level ###################################
+
+# Limit which services sandbox accounts can use
+resource "aws_organizations_policy" "workload_ou_restrictions" {
+  name        = "workload-ou-service-restrictions"
+  description = "Restricts expensive or sensitive services in workload OUs"
+  type        = "SERVICE_CONTROL_POLICY"
+
+  content = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "DenyExpensiveServices"
+        Effect = "Deny"
+        Action = [
+          "redshift:*",
+          "emr:*",
+          "es:*",
+          "dms:*",
+          "directconnect:*",
+        ]
+        Resource = "*"
+      },
+      {
+        Sid    = "DenyLargeInstances"
+        Effect = "Deny"
+        Action = "ec2:RunInstances"
+        Resource = "arn:aws:ec2:*:*:instance/*"
+        Condition = {
+          ForAnyValue_StringLike = {
+            "ec2:InstanceType" = [
+              "*.8xlarge",
+              "*.12xlarge",
+              "*.16xlarge",
+              "*.24xlarge",
+              "*.metal",
+              "p3.*",
+              "p4.*",
+              "x1.*",
+            ]
+          }
+        }
+      },
+      {
+        Sid    = "DenyDeletionofCriticalResources"
+        Effect = "Deny"
+        Action = [
+           "vpc:Delete*",
+                 "ec2:Delete*",
+                 "s3:Delete*",
+                 "rds:Delete*",
+                 "lambda:Delete*",
+                 "cloudformation:Delete*",
+                 "iam:Delete*",
+                 "kms:Delete*",
+                 "dynamodb:Delete*",
+                 "sqs:Delete*",
+                 "sns:Delete*",
+                 "apigateway:DELETE",
+                 "cloudwatch:Delete*",
+                 "logs:Delete*",
+                 "elasticache:Delete*",
+                 "redshift:Delete*",
+                 "emr:Delete*",
+                 "es:Delete*",
+        ]
+        Resource = "*"
+        Condition = {
+            "ARNNotLike" = {
+          "aws:PrincipalArn" = ["arn:aws:iam::*:root",
+                                "arn:aws:iam::*:role/OrganizationAccountAccessRole",
+                                "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role"] 
+            "StringEquals" = {
+              "aws:PrincipalAccount" = ["274433315339", "742319852468", "486967175815", "623575490692"]
+            }
+
+            } 
+          
+        }
+      }
+    ]
+  })
 }
