@@ -12,7 +12,7 @@ resource "aws_organizations_organization" "org_shopverse" {
     "servicecatalog.amazonaws.com",
     "account.amazonaws.com",
     "controltower.amazonaws.com",
-    "budgets.amazonaws.com",
+    "cost-optimization-hub.bcm.amazonaws.com",
     "observabilityadmin.amazonaws.com",
   ]
 
