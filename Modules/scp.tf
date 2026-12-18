@@ -235,7 +235,7 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
         Action = "ec2:RunInstances"
         Resource = "arn:aws:ec2:*:*:instance/*"
         Condition = {
-          ForAnyValue_StringLike = {
+          "ForAnyValue:StringLike" = {
             "ec2:InstanceType" = [
               "*.8xlarge",
               "*.12xlarge",
@@ -253,7 +253,6 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
         Sid    = "DenyDeletionofCriticalResources"
         Effect = "Deny"
         Action = [
-           "vpc:Delete*",
                  "ec2:Delete*",
                  "s3:Delete*",
                  "rds:Delete*",
@@ -274,7 +273,7 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
         ]
         Resource = "*"
         Condition = {
-            "ARNNotLike" = {
+            "ArnNotLike" = {
                 "aws:PrincipalArn" = [
                                 "arn:aws:iam::*:role/OrganizationAccountAccessRole",
                                 "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role"] 
