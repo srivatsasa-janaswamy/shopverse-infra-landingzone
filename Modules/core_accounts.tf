@@ -25,3 +25,19 @@ resource "aws_organizations_account" "shared_services" {
   parent_id = aws_organizations_organizational_unit.infrastructure.id
   role_name = "OrganizationAccountAccessRole"
 }
+
+# Shared services / networking account
+resource "aws_organizations_account" "dev_account" {
+  name      = "dev-account"
+  email     = var.devmail
+  parent_id = aws_organizations_organizational_unit.workloads.id
+  role_name = "OrganizationAccountAccessRole"
+}
+
+# Shared services / networking account
+resource "aws_organizations_account" "prod_account" {
+  name      = "prod-account"
+  email     = var.prodmail
+  parent_id = aws_organizations_organizational_unit.workloads.id
+  role_name = "OrganizationAccountAccessRole"
+}

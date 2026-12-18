@@ -22,6 +22,18 @@ variable "sharedmail" {
   default     = "srivatsasa080390+sharedservices@gmail.com"
 }
 
+variable "devmail" {
+  description = "The email address for the development account."
+  type        = string
+  default     = "srivatsasa080390+dev@gmail.com"
+}
+
+variable "prodmail" {
+  description = "The email address for the production account."
+  type        = string
+  default     = "srivatsasa080390+prod@gmail.com"
+}
+
 # variable "admin_users_display_names" {
 #   description = "List of admin users for the AWS Organization."
 #   type        = map(string)
