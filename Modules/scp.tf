@@ -209,7 +209,7 @@ resource "aws_organizations_policy_attachment" "protect_security_services_root" 
 ################################### SCPs at workloads OU Level ###################################
 
 # Limit which services sandbox accounts can use
-resource "aws_organizations_policy" "workload_ou_restrictions" {
+resource "aws_organizations_policy" "ou_restrictions" {
   name        = "workload-ou-service-restrictions"
   description = "Restricts expensive or sensitive services in workload OUs"
   type        = "SERVICE_CONTROL_POLICY"
@@ -263,7 +263,7 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
                  "dynamodb:Delete*",
                  "sqs:Delete*",
                  "sns:Delete*",
-                 "apigateway:DELETE",
+                 "apigateway:Delete*",
                  "cloudwatch:Delete*",
                  "logs:Delete*",
                  "elasticache:Delete*",
@@ -279,7 +279,7 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
                                 "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role"] 
             },
             "StringEquals" = {
-              "aws:PrincipalAccount" = ["274433315339", "742319852468", "486967175815", "623575490692"]
+              "aws:PrincipalAccount" = ["316805060653"]
             }
 
             
@@ -288,4 +288,19 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
       }
     ]
   })
+}
+
+resource "aws_organizations_policy_attachment" "deny_root_user_workloads" {
+  policy_id = aws_organizations_policy.ou_restrictions.id
+  target_id = aws_organizations_organizational_unit.workloads.id
+}
+
+resource "aws_organizations_policy_attachment" "deny_root_user_infra" {
+  policy_id = aws_organizations_policy.ou_restrictions.id
+  target_id = aws_organizations_organizational_unit.infrastructure.id
+}
+
+resource "aws_organizations_policy_attachment" "deny_root_user_security" {
+  policy_id = aws_organizations_policy.ou_restrictions.id
+  target_id = aws_organizations_organizational_unit.security.id
 }
