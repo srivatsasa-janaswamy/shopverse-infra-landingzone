@@ -210,7 +210,7 @@ resource "aws_organizations_policy_attachment" "protect_security_services_root" 
 
 # Limit which services sandbox accounts can use
 resource "aws_organizations_policy" "ou_restrictions" {
-  name        = "workload-ou-service-restrictions"
+  name        = "ou-service-restrictions"
   description = "Restricts expensive or sensitive services in workload OUs"
   type        = "SERVICE_CONTROL_POLICY"
 
