@@ -278,8 +278,8 @@ resource "aws_organizations_policy" "ou_restrictions" {
                                 "arn:aws:iam::*:role/OrganizationAccountAccessRole",
                                 "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role"] 
             },
-            "StringEquals" = {
-              "aws:PrincipalAccount" = ["316805060653"]
+            "StringNotEquals" = {
+              "aws:PrincipalAccount" = ["274433315339"]
             }
 
             
