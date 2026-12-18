@@ -275,14 +275,15 @@ resource "aws_organizations_policy" "workload_ou_restrictions" {
         Resource = "*"
         Condition = {
             "ARNNotLike" = {
-          "aws:PrincipalArn" = ["arn:aws:iam::*:root",
+                "aws:PrincipalArn" = [
                                 "arn:aws:iam::*:role/OrganizationAccountAccessRole",
                                 "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role"] 
+            },
             "StringEquals" = {
               "aws:PrincipalAccount" = ["274433315339", "742319852468", "486967175815", "623575490692"]
             }
 
-            } 
+            
           
         }
       }
