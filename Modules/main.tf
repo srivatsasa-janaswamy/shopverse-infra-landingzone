@@ -16,10 +16,8 @@ resource "aws_organizations_organization" "org_shopverse" {
     "sso.amazonaws.com",
     "servicecatalog.amazonaws.com",
     "account.amazonaws.com",
-    "controltower.amazonaws.com",
     "cost-optimization-hub.bcm.amazonaws.com",
     "observabilityadmin.amazonaws.com",
-    "enableawsserviceaccess.amazonaws.com",
   ]
 
   feature_set = "ALL"
