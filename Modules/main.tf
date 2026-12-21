@@ -19,6 +19,11 @@ resource "aws_organizations_organization" "org_shopverse" {
   feature_set = "ALL"
   enabled_policy_types = ["SERVICE_CONTROL_POLICY",
     "TAG_POLICY",
-    "BACKUP_POLICY",]
-}
+    "BACKUP_POLICY",
+    "S3_POLICY",
+    "RESOURCE_CONTROL_POLICY ",
+    "NETWORK_SECURITY_DIRECTOR_POLICY",
+    "GUARDDUTY_POLICY",
+    "SECURITY_HUB_POLICY"]
+  }
 
