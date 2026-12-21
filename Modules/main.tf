@@ -21,9 +21,9 @@ resource "aws_organizations_organization" "org_shopverse" {
     "TAG_POLICY",
     "BACKUP_POLICY",
     "S3_POLICY",
-    "RESOURCE_CONTROL_POLICY ",
+    "RESOURCE_CONTROL_POLICY",
     "NETWORK_SECURITY_DIRECTOR_POLICY",
     "GUARDDUTY_POLICY",
-    "SECURITY_HUB_POLICY"]
+    "SECURITYHUB_POLICY"]
   }
 
