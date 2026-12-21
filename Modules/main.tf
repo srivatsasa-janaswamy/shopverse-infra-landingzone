@@ -18,6 +18,7 @@ resource "aws_organizations_organization" "org_shopverse" {
     "account.amazonaws.com",
     "cost-optimization-hub.bcm.amazonaws.com",
     "observabilityadmin.amazonaws.com",
+    "network-security-director.amazonaws.com",
   ]
 
   feature_set = "ALL"
