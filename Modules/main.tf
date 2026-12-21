@@ -1,3 +1,8 @@
+resource "aws_servicecatalog_organizations_access" "shopverse" {
+  enabled = "true"
+}
+
+
 resource "aws_organizations_organization" "org_shopverse" {
   aws_service_access_principals = [
     "cloudtrail.amazonaws.com",
