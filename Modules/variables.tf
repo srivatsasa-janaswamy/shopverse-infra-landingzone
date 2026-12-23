@@ -41,6 +41,18 @@ variable "approved_regions" {
   default     = ["us-east-1", "ap-south-2", "ap-south-1"]
 }
 
+variable "delegated_admin_account_id" {
+  description = "The account ID of the delegated administrator for security/audit."
+  type        = string
+  default     = "486967175815"
+}
+
+variable "delegated_account_service_principal" {
+  description = "The service principal for the delegated administrator account."
+  type        = list(string)
+  default     = ["securityhub.amazonaws.com", "guardduty.amazonaws.com", "config.amazonaws.com", "sso.amazonaws.com", "auditmanager.amazonaws.com", "detective.amazonaws.com", "macie.amazonaws.com", "servicecatalog.amazonaws.com", "account.amazonaws.com", "cost-optimization-hub.bcm.amazonaws.com", "observabilityadmin.amazonaws.com", "network-security-director.amazonaws.com"]
+}
+
 
 # variable "admin_users_display_names" {
 #   description = "List of admin users for the AWS Organization."
