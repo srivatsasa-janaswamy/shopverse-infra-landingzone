@@ -1,3 +1,10 @@
+locals {
+  
+  security_services_project_id = "aws_organizations_policy.protect_security_services.id"
+  iam_services_project_id = "aws_organizations_policy.protect_security_iam_services.id"
+  security_target_id = ["aws_organizations_organizational_unit.security.id", "aws_organizations_organizational_unit.workloads.id", "aws_organizations_organizational_unit.infrastructure.id"]
+}
+
 resource "aws_organizations_policy" "protect_security_iam_services" {
   name        = "protect-security-iam-services"
   description = "Restricts IAM and Identity Center changes to approved admin roles"
