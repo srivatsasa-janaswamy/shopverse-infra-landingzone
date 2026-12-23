@@ -5,8 +5,8 @@ resource "aws_organizations_organizational_unit" "security" {
 }
 
 module "iam_scp" {
-  source = "./scp/iam"
-  security_target_id = ["aws_organizations_organizational_unit.security.id", "aws_organizations_organizational_unit.workloads.id", "aws_organizations_organizational_unit.infrastructure.id"]
+  source = "./scp"
+  security_target_id = [aws_organizations_organizational_unit.security.id, aws_organizations_organizational_unit.workloads.id, aws_organizations_organizational_unit.infrastructure.id]
   iam_services_project_id = aws_organizations_policy.protect_security_iam_services.id
 }
 
