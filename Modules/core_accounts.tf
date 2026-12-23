@@ -46,7 +46,7 @@ resource "aws_organizations_account" "prod_account" {
 #Delegation of Administration to the Security/Audit account for centralized security tools##
 
 
-resource "aws_organizations_delegated_administrator" "delegated admin for security" {
+resource "aws_organizations_delegated_administrator" "delegated_admin_for_security" {
   for_each = toset(var.delegated_account_service_principal)
   account_id        = var.delegated_admin_account_id
   service_principal = each.value
