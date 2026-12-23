@@ -1,7 +1,6 @@
 locals {
   
-  iam_services_project_id = var.iam_services_project_id
-  security_target_id = var.security_target_id
+ security_target_id = var.security_target_id
 }
 
 resource "aws_organizations_policy" "protect_security_iam_services" {
@@ -82,6 +81,6 @@ resource "aws_organizations_policy" "protect_security_iam_services" {
 
 resource "aws_organizations_policy_attachment" "protect_services_security_iam_ou" {
   for_each = toset(local.security_target_id)
-  policy_id = local.iam_services_project_id
+  policy_id = aws_organizations_policy.protect_security_iam_services.id
   target_id = each.value
 }
