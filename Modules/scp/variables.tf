@@ -1,6 +1,6 @@
-variable "security_target_id" {
+variable "target_id" {
   description = "The target ID for the security SCP."
-  type        = list(string)
+  type        = string
 }
 
 variable "approved_regions" {

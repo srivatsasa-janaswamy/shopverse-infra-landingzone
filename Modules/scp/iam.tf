@@ -1,6 +1,6 @@
 locals {
   
- security_target_id = var.security_target_id
+ target_id = aws_organizations_organization.org_shopverse.roots[0].id
 }
 
 # Prevent any account from leaving the organization
@@ -70,7 +70,7 @@ resource "aws_organizations_policy" "deny_unapproved_regions" {
 
 resource "aws_organizations_policy_attachment" "deny_regions_root" {
     policy_id = resource.aws_organizations_policy.deny_unapproved_regions.id
-    target_id = aws_organizations_organization.org_shopverse.roots[0].id
+    target_id = local.target_id
 }
 
 #Deny console actions from identities without MFA
@@ -115,7 +115,7 @@ resource "aws_organizations_policy" "require_mfa" {
 
 resource "aws_organizations_policy_attachment" "require_mfa_root" {
     policy_id = resource.aws_organizations_policy.require_mfa.id
-    target_id = aws_organizations_organization.org_shopverse.roots[0].id
+    target_id = local.target_id
 }
 
 ################### Access Related Services (IAM, Identity Center, etc.) SCPs ####################
@@ -194,7 +194,6 @@ resource "aws_organizations_policy" "protect_security_iam_services" {
 }
 
 resource "aws_organizations_policy_attachment" "protect_services_security_iam_ou" {
-  for_each = toset(local.security_target_id)
   policy_id = aws_organizations_policy.protect_security_iam_services.id
-  target_id = each.value
+  target_id = local.target_id
 }
