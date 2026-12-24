@@ -1,6 +1,6 @@
 locals {
   
- target_id = aws_organizations_organization.org_shopverse.roots[0].id
+ target_id = var.target_id
 }
 
 # Prevent any account from leaving the organization
