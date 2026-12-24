@@ -12,7 +12,7 @@ locals {
   # Better: reference aws_organizations_account.<name>.id from your org code
   shopverse_accounts = {
     mgmt  = "023191570853"
-    shared_services = "623575490692"
+    
   }
 
 }
