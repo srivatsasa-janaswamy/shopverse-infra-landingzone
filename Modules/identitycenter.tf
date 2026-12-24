@@ -11,6 +11,11 @@
 #   }
 # }
 
+################### Admin Users and Groups for management account using Identity Center (SSO) ####################
+
+
+
+
 # # resource "aws_identitystore_user" "shopverse_user" {
 # #   identity_store_id = local.identity_store_id
 # #   display_name      = "Srivatsasa Janaswamy"

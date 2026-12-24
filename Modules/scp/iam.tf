@@ -3,8 +3,125 @@ locals {
  security_target_id = var.security_target_id
 }
 
+# Prevent any account from leaving the organization
+resource "aws_organizations_policy" "deny_leave_org" {
+  name        = "deny-leave-organization"
+  description = "Prevents accounts from leaving the AWS Organization"
+  type        = "SERVICE_CONTROL_POLICY"
+
+  content = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "DenyLeaveOrganization"
+        Effect    = "Deny"
+        Action    = "organizations:LeaveOrganization"
+        Resource  = "*"
+      }
+    ]
+  })
+}
+
+
+#Deny unapproved regions
+
+data "aws_iam_policy_document" "deny_unapproved_regions" {
+  statement {
+    sid    = "DenyUnapprovedRegions"
+    effect = "Deny"
+
+    not_actions = [
+      "iam:*",
+      "sts:*",
+      "organizations:*",
+      "account:*",
+      "cloudfront:*",
+      "route53:*",
+      "route53domains:*",
+      "waf:*",
+      "support:*",
+      "trustedadvisor:*",
+      "health:*",
+      "ce:*",               # Cost Explorer — global
+      "budgets:*",
+      "cur:*",              # Cost and Usage Reports
+      "savingsplans:*",
+      "controltower:*",
+    ]
+
+    resources = ["*"]
+
+    condition {
+      test     = "StringNotEquals"
+      variable = "aws:RequestedRegion"
+      values   = var.approved_regions
+    }
+  }
+}
+
+resource "aws_organizations_policy" "deny_unapproved_regions" {
+  name        = "DenyUnapprovedRegions"
+  description = "Prevent resource creation outside approved AWS regions"
+  content     = data.aws_iam_policy_document.deny_unapproved_regions.json
+  type        = "SERVICE_CONTROL_POLICY"
+
+ 
+}
+
+resource "aws_organizations_policy_attachment" "deny_regions_root" {
+    policy_id = resource.aws_organizations_policy.deny_unapproved_regions.id
+    target_id = aws_organizations_organization.org_shopverse.roots[0].id
+}
+
+#Deny console actions from identities without MFA
+
+data "aws_iam_policy_document" "require_mfa" {
+  statement {
+    sid    = "DenyWithoutMFA"
+    effect = "Deny"
+
+    not_actions = [
+      "iam:CreateVirtualMFADevice",
+      "iam:EnableMFADevice",
+      "iam:GetUser",
+      "iam:ListMFADevices",
+      "iam:ListVirtualMFADevices",
+      "iam:ResyncMFADevice",
+      "sts:GetSessionToken",
+    ]
+
+    resources = ["*"]
+
+    condition {
+      test     = "BoolIfExists"
+      variable = "aws:MultiFactorAuthPresent"
+      values   = ["false"]
+    }
+
+    condition {
+      test     = "BoolIfExists"
+      variable = "aws:ViaAWSService"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_organizations_policy" "require_mfa" {
+  name        = "RequireMFA"
+  description = "Deny console actions from identities without MFA"
+  content     = data.aws_iam_policy_document.require_mfa.json
+  type        = "SERVICE_CONTROL_POLICY"
+}
+
+resource "aws_organizations_policy_attachment" "require_mfa_root" {
+    policy_id = resource.aws_organizations_policy.require_mfa.id
+    target_id = aws_organizations_organization.org_shopverse.roots[0].id
+}
+
+################### Access Related Services (IAM, Identity Center, etc.) SCPs ####################
+
 resource "aws_organizations_policy" "protect_security_iam_services" {
-  name        = "protect-security-iam-services"
+  name        = "protect-security-iam-services-at-rot-level"
   description = "Restricts IAM and Identity Center changes to approved admin roles"
   type        = "SERVICE_CONTROL_POLICY"
 
@@ -65,13 +182,10 @@ resource "aws_organizations_policy" "protect_security_iam_services" {
         Condition = {
           ArnNotLike = {
             "aws:PrincipalArn" = [
-              "arn:aws:iam::*:role/OrganizationAccountAccessRole",
+              "arn:aws:iam::*:root",
               "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role", #need to add the role of security admin role and IAM arn
             ]
-          },
-          "StringEquals" = {
-              "aws:PrincipalAccount" = ["742319852468", "486967175815", "623575490692", "274433315339", "316805060653"]
-            }
+          }
           }
         }
       
