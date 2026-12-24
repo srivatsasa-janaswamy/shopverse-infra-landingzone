@@ -19,7 +19,7 @@ locals {
 ################### Admin Users and Groups for management account using Identity Center (SSO) ####################
 
 
-resource "aws_identitystore_group" "shopverse__mgmt_admin_group" {
+resource "aws_identitystore_group" "shopverse_mgmt_admin_group" {
   identity_store_id = local.identity_store_id
   display_name      = "shopverse_mgmt_admin_group"
   description       = "shopverseGroup for admin access to management accounts in AWS resources"
