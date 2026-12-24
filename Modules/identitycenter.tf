@@ -43,6 +43,14 @@ resource "aws_identitystore_user" "shopverse_mgmt_admin_users" {
   }
 }
 
+resource "aws_identitystore_group_membership" "shopverse_group_membership" {
+  for_each = var.mgmt_admin_users_display_names
+  identity_store_id = local.identity_store_id
+  group_id          = aws_identitystore_group.shopverse_mgmt_admin_group.group_id
+  member_id         = aws_identitystore_user.shopverse_mgmt_admin_users[each.key].user_id
+}
+
+
 # # resource "aws_identitystore_user" "shopverse_user" {
 # #   identity_store_id = local.identity_store_id
 # #   display_name      = "Srivatsasa Janaswamy"
