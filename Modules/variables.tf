@@ -35,11 +35,7 @@ variable "prodmail" {
 }
 
 
-variable "approved_regions" {
-  description = "List of AWS regions permitted for workload deployment"
-  type        = list(string)
-  default     = ["us-east-1", "ap-south-2", "ap-south-1"]
-}
+
 
 variable "delegated_admin_account_id" {
   description = "The account ID of the delegated administrator for security/audit."
@@ -54,24 +50,24 @@ variable "delegated_account_service_principal" {
 }
 
 
-# variable "admin_users_display_names" {
-#   description = "List of admin users for the AWS Organization."
-#   type        = map(string)
-#   default     = {
-#     "Eswara Sandeep" = "eswarajsandeep"
-#     "Srivatsasa J"   = "srivatsasa080390+shopverse_1"
-#     "Srivatsasa Janaswamy" = "srivatsasa080390+shopverse"
-#   }
-# }
+variable "mgmt_admin_users_display_names" {
+  description = "List of admin users for the AWS Organization."
+  type        = map(string)
+  default     = {
+    "Eswara Sandeep" = "eswarajsandeep_CHIEF"
+    "Srivatsasa J"   = "srivatsasa080390+CEO"
+    "Srivatsasa Janaswamy" = "srivatsasa080390+CTO"
+  }
+}
 
 
 
-# variable "admin_users_emails" {
-#   description = "Email addresses for admin users in the AWS Organization."
-#   type        = map(string)
-#   default     = {
-#     "Eswara Sandeep" = "jsandeepe@gmail.com"
-#     "Srivatsasa J"   = "srivatsasa080390+shopverse_2@gmail.com"
-#     "Srivatsasa Janaswamy" = "srivatsasa080390+shopverse@gmail.com"
-#   }
-# }
+variable "mgmt_admin_users_emails" {
+  description = "Email addresses for admin users in the AWS Organization."
+  type        = map(string)
+  default     = {
+    "Eswara Sandeep" = "jsandeepe@gmail+chief.com"
+    "Srivatsasa J"   = "srivatsasa080390+ceo@gmail.com"
+    "Srivatsasa Janaswamy" = "srivatsasa080390+cto@gmail.com"
+  }
+}
