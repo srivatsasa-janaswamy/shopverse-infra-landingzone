@@ -90,6 +90,9 @@ resource "aws_iam_openid_connect_provider" "OIDC_provider_in_security_account" {
   client_id_list = [
     "sts.amazonaws.com",
   ]
+
+  # Apply SCP changes first, so an outdated deny doesn't block this call
+  depends_on = [module.iam_scp]
 }
 
 data "aws_caller_identity" "shared" {

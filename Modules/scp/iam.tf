@@ -103,6 +103,16 @@ data "aws_iam_policy_document" "require_mfa" {
       variable = "aws:ViaAWSService"
       values   = ["false"]
     }
+
+    # Automation roles can't present MFA, so exempt them from this deny
+    condition {
+      test     = "ArnNotLike"
+      variable = "aws:PrincipalArn"
+      values = [
+        "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role",
+        "arn:aws:iam::*:role/OrganizationAccountAccessRole",
+      ]
+    }
   }
 }
 
