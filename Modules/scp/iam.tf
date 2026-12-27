@@ -184,7 +184,7 @@ resource "aws_organizations_policy" "protect_security_iam_services" {
             "aws:PrincipalArn" = [
               "arn:aws:iam::*:root",
               "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role",
-              "arn:aws:iam::*:assumed-role/OrganizationAccountAccessRole" #need to add the role of security admin role and IAM arn
+              "arn:aws:iam::*:role/OrganizationAccountAccessRole" #need to add the role of security admin role and IAM arn
             ]
           }
           }
