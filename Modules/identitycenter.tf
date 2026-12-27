@@ -83,10 +83,19 @@ resource "aws_ssoadmin_account_assignment" "admins" {
 
 ################################# Assume role for management account to access security account and create OIDC for terraform to use them to create resources in security account #################################
 
-# resource "aws_iam_openid_connect_provider" "OIDC_provider_in_security_account" {
-#   url = "https://token.actions.githubusercontent.com"
+resource "aws_iam_openid_connect_provider" "OIDC_provider_in_security_account" {
+  provider = aws.security
+  url = "https://token.actions.githubusercontent.com"
 
-#   client_id_list = [
-#     "sts.amazonaws.com",
-#   ]
-# }
+  client_id_list = [
+    "sts.amazonaws.com",
+  ]
+}
+
+data "aws_caller_identity" "shared" {
+  provider = aws.security
+}
+
+output "shared_account" {
+  value = data.aws_caller_identity.shared.account_id
+}

@@ -71,3 +71,4 @@ variable "mgmt_admin_users_emails" {
     "Srivatsasa Janaswamy" = "srivatsasa080390+cto@gmail.com"
   }
 }
+

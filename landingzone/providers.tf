@@ -17,11 +17,11 @@ provider "aws" {
   region = var.aws_region
 }
 
-# provider "aws" {
-#   alias  = "security"
-#   region = "us-east-1" # Use your primary region
+provider "aws" {
+  alias  = "security"
+  region = "us-east-1" # Use your primary region
 
-#   assume_role {
-#     role_arn = "arn:aws:iam::486967175815:role/OrganizationAccountAccessRole"
-#   }
-# }
+  assume_role {
+    role_arn = "arn:aws:iam::623575490692:role/OrganizationAccountAccessRole"
+  }
+}
