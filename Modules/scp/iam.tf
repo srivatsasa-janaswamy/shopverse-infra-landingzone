@@ -1,6 +1,6 @@
 locals {
-  
- target_id = var.target_id
+
+  target_id = var.target_id
 }
 
 # Prevent any account from leaving the organization
@@ -13,10 +13,10 @@ resource "aws_organizations_policy" "deny_leave_org" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid       = "DenyLeaveOrganization"
-        Effect    = "Deny"
-        Action    = "organizations:LeaveOrganization"
-        Resource  = "*"
+        Sid      = "DenyLeaveOrganization"
+        Effect   = "Deny"
+        Action   = "organizations:LeaveOrganization"
+        Resource = "*"
       }
     ]
   })
@@ -42,9 +42,9 @@ data "aws_iam_policy_document" "deny_unapproved_regions" {
       "support:*",
       "trustedadvisor:*",
       "health:*",
-      "ce:*",               # Cost Explorer — global
+      "ce:*", # Cost Explorer — global
       "budgets:*",
-      "cur:*",              # Cost and Usage Reports
+      "cur:*", # Cost and Usage Reports
       "savingsplans:*",
       "controltower:*",
     ]
@@ -65,12 +65,12 @@ resource "aws_organizations_policy" "deny_unapproved_regions" {
   content     = data.aws_iam_policy_document.deny_unapproved_regions.json
   type        = "SERVICE_CONTROL_POLICY"
 
- 
+
 }
 
 resource "aws_organizations_policy_attachment" "deny_regions_root" {
-    policy_id = resource.aws_organizations_policy.deny_unapproved_regions.id
-    target_id = local.target_id
+  policy_id = resource.aws_organizations_policy.deny_unapproved_regions.id
+  target_id = local.target_id
 }
 
 #Deny console actions from identities without MFA
@@ -110,7 +110,9 @@ data "aws_iam_policy_document" "require_mfa" {
       variable = "aws:PrincipalArn"
       values = [
         "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role",
+        "arn:aws:sts::023191570853:assumed-role/landing_zone_github_oidc_role/*",
         "arn:aws:iam::*:role/OrganizationAccountAccessRole",
+        "arn:aws:sts::*:assumed-role/OrganizationAccountAccessRole/*",
       ]
     }
   }
@@ -124,8 +126,8 @@ resource "aws_organizations_policy" "require_mfa" {
 }
 
 resource "aws_organizations_policy_attachment" "require_mfa_root" {
-    policy_id = resource.aws_organizations_policy.require_mfa.id
-    target_id = local.target_id
+  policy_id = resource.aws_organizations_policy.require_mfa.id
+  target_id = local.target_id
 }
 
 ################### Access Related Services (IAM, Identity Center, etc.) SCPs ####################
@@ -138,9 +140,9 @@ resource "aws_organizations_policy" "protect_security_iam_services" {
   content = jsonencode({
     Version = "2012-10-17"
     Statement = [
-          
+
       {
-        Sid = "ProtectIAM"
+        Sid    = "ProtectIAM"
         Effect = "Deny"
         Action = [
           "iam:DeleteRole",
@@ -197,9 +199,9 @@ resource "aws_organizations_policy" "protect_security_iam_services" {
               "arn:aws:iam::*:role/OrganizationAccountAccessRole" #need to add the role of security admin role and IAM arn
             ]
           }
-          }
         }
-      
+      }
+
     ]
   })
 }
