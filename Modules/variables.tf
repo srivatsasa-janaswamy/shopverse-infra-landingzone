@@ -40,13 +40,13 @@ variable "prodmail" {
 variable "delegated_admin_account_id" {
   description = "The account ID of the delegated administrator for security/audit."
   type        = string
-  default     = "486967175815"
+  default     = "623575490692"
 }
 
 variable "delegated_account_service_principal" {
   description = "The service principal for the delegated administrator account."
   type        = list(string)
-  default     = ["securityhub.amazonaws.com", "guardduty.amazonaws.com", "config.amazonaws.com", "sso.amazonaws.com", "auditmanager.amazonaws.com", "detective.amazonaws.com", "macie.amazonaws.com", "servicecatalog.amazonaws.com", "account.amazonaws.com", "cost-optimization-hub.bcm.amazonaws.com", "observabilityadmin.amazonaws.com", "network-security-director.amazonaws.com"]
+  default     = ["sso.amazonaws.com"]
 }
 
 
