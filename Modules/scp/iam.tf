@@ -112,7 +112,7 @@ data "aws_iam_policy_document" "require_mfa" {
         "arn:aws:iam::023191570853:role/landing_zone_github_oidc_role",
         "arn:aws:sts::023191570853:assumed-role/landing_zone_github_oidc_role/*",
         "arn:aws:iam::*:role/OrganizationAccountAccessRole",
-        "arn:aws:sts::*:assumed-role/OrganizationAccountAccessRole/*",
+        # "arn:aws:sts::*:assumed-role/OrganizationAccountAccessRole/*",
       ]
     }
   }
