@@ -116,7 +116,7 @@ resource "aws_iam_role" "OIDC_role_in_shared_account" {
         Principal = {
           Federated = aws_iam_openid_connect_provider.OIDC_provider_in_shared_account.arn
         }
-        condition = {
+        Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           },
