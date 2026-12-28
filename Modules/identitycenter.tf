@@ -83,7 +83,7 @@ resource "aws_ssoadmin_account_assignment" "admins" {
 
 ################################# Assume role for management account to access security account and create OIDC for terraform to use them to create resources in security account #################################
 
-resource "aws_iam_openid_connect_provider" "OIDC_provider_in_security_account" {
+resource "aws_iam_openid_connect_provider" "OIDC_provider_in_shared_account" {
   provider = aws.security
   url = "https://token.actions.githubusercontent.com"
 
@@ -101,4 +101,36 @@ data "aws_caller_identity" "shared" {
 
 output "shared_account" {
   value = data.aws_caller_identity.shared.account_id
+}
+
+resource "aws_iam_role" "OIDC_role_in_shared_account" {
+  provider = aws.security
+  name = var.iam_role_name_oidc
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRoleWithWebIdentity",
+        Effect = "Allow"
+        Sid    = ""
+        Principal = {
+          Federated = aws_iam_openid_connect_provider.OIDC_provider_in_shared_account.arn
+        }
+        condition = {
+          StringEquals = {
+            "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          },
+          stringlike = {
+            "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}"
+          }
+        }
+      },
+    ]
+})
+}
+
+resource "aws_iam_role_policy_attachment" "OIDC_repo_policy_attachment_in_shared_account" {
+  provider   = aws.security
+  role       = aws_iam_role.OIDC_role_in_shared_account.name
+  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }

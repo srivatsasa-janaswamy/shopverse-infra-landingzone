@@ -72,3 +72,15 @@ variable "mgmt_admin_users_emails" {
   }
 }
 
+variable "github_repo" {
+  description = "The GitHub repository for the Terraform code."
+  type        = string
+  default     = "srivatsasa-janaswamy@366362613/shopverse-infra-landingzone@1487130566"
+  
+}
+
+variable "iam_role_name_oidc" {
+  description = "The name of the IAM role for OIDC."
+  type        = string
+  default     = "ShopVerseinfraTerraformOIDCRole"
+}
