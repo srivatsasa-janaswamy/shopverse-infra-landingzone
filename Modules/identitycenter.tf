@@ -120,7 +120,7 @@ resource "aws_iam_role" "OIDC_role_in_shared_account" {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           },
-          stringlike = {
+          StringLike = {
             "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}"
           }
         }
