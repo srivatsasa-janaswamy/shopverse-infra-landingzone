@@ -84,3 +84,9 @@ variable "iam_role_name_oidc" {
   type        = string
   default     = "ShopVerseinfraTerraformOIDCRole"
 }
+
+variable "aws-platform-github-repo" {
+  description = "The GitHub repository for the AWS platform code."
+  type        = string
+  default     = "repo:srivatsasa-janaswamy@366362613/aws-platform@1514836715"
+}
