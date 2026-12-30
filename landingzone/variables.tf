@@ -22,3 +22,15 @@ variable "sharedmail" {
   type        = string
   default     = "srivatsasa080390+sharedservices@gmail.com"
 }
+
+variable "shared_services_bucket_name" {
+  description = "The name of the S3 bucket for shared services."
+  type        = string
+  default     = "shopverse-shared-services-bucket"
+}
+
+variable "shared_services_bucket_acl" {
+  description = "The ACL for the S3 bucket for shared services."
+  type        = string
+  default     = "private"
+}

@@ -32,3 +32,4 @@ resource "aws_organizations_organization" "org_shopverse" {
     "SECURITYHUB_POLICY"]
   }
 
+
